@@ -4,10 +4,12 @@ BSAN 6100 Spatial Analysis Project: a tract-level analysis of tree canopy, heat,
 
 ## How to run
 
-Run the notebooks in order, top to bottom:
+Run **`notebooks/LA_Tree_Planting_Priority.ipynb`** top to bottom. It is the single notebook for submission and does everything:
 
-1. `notebooks/01_data_prep.ipynb` builds `outputs/la_tracts_analysis.gpkg` (1,110 tracts) from the raw files in `data/`.
-2. `notebooks/02_analysis.ipynb` builds the priority score, Moran's I, Gi* hot spots, LISA, the comparison with the City index and the sensitivity tests. It writes maps to `outputs/figures/` and tables to `outputs/tables/`.
+- **Part 1: Data preparation** builds `outputs/la_tracts_analysis.gpkg` (1,110 tracts) from the raw files in `data/`.
+- **Part 2: Analysis** builds the priority score, Moran's I, Gi* hot spots, LISA, the comparison with the City index and the sensitivity tests. It writes maps to `outputs/figures/`, tables to `outputs/tables/` and key numbers to `outputs/results_summary.txt`.
+
+`01_data_prep.ipynb` and `02_analysis.ipynb` are the original two-part versions of the same code (Part 1 and Part 2). They give the same results and are not needed for submission.
 
 **Google Colab:** the data folder must be in Drive at `MyDrive/Spatial Analysis Project/data`.
 **Locally:** run from the `notebooks/` folder. Paths resolve to the project root. Needs `geopandas pyogrio esda libpysal mapclassify contextily matplotlib-scalebar`.
