@@ -6,6 +6,19 @@ Mean canopy: hot spots 8.5% vs. rest of city 15.0%
 Mean adult asthma: hot spots 10.0% vs. rest 9.3%
 Mean poverty (<150%): hot spots 39.8% vs. rest 21.5%
 Communities with the most hot-spot residents: Boyle Heights, West Vernon, Florence-Firestone, Vernon Central, Van Nuys
+Hot spots that stay significant after FDR correction: 203 of 279
+Children under 18 in hot spots: 242,792; adults 65+: 104,264
+Mean share of residents in HOLC grade D (redlined) areas: hot spots 44% vs. rest 19%
+Street trees per street km: hot spots 19.5 vs. rest 42.4
+LISA High-Low outliers: 6 tracts (Miracle Mile, Granada Hills, Glassell Park, Highland Park, Melrose, Mt. Washington)
+Hot-spot tracts NOT rated High/Very High by the City: 109 (346,937 residents)
+
+Redlining by group:
+                  tracts  mean_share_redlined  tracts_mostly_redlined  pct_tracts_mostly_redlined
+group                                                                                            
+Cold spot (95%+)     262                 15.3                      40                        15.3
+Hot spot (95%+)      279                 44.2                     117                        41.9
+Other                555                 20.9                     119                        21.4
 
 Sensitivity:
                 scenario  rank correlation with baseline top-20% tracts shared with baseline
@@ -34,6 +47,8 @@ Hot spot vs. cold spot means:
 group                Cold spot (95%+)  Hot spot (95%+)       Other
 tracts                         262.00           279.00      555.00
 residents                   879927.00       1035281.00  1942619.00
+children_under_18           153561.84        242792.10   367051.41
+adults_65_plus              153262.05        104264.92   261565.74
 canopy_pct                      20.60             8.50       12.41
 temp_diff                       -4.06             4.32        2.46
 tree_shade_3pm                   0.33             0.20        0.25
@@ -44,4 +59,7 @@ DieselPM                         0.19             0.49        0.31
 EP_POV150                       13.45            39.75       25.29
 EP_NOVEH                         6.02            20.08       10.61
 EP_MINRTY                       46.13            90.74       71.86
+EP_AGE17                        16.86            22.63       18.26
+EP_AGE65                        17.59            10.27       13.51
+holc_D_share                     0.15             0.44        0.21
 trees_per_street_km             45.92            19.48       40.70
