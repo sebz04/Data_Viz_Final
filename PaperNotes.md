@@ -49,6 +49,39 @@ Format reminders: 10–15 pages, double-spaced, 12 pt, 1" margins. The executive
 - 1,096 analyzed (14 dropped: <200 residents or missing data, e.g., parks, the airport, industrial land) → **3.86 million residents**
 - Underserved population: low-income, minority, car-free households, children, and residents of formerly redlined areas
 
+### Draft: Introduction (full section, with citations)
+
+> **3. Introduction and Problem Definition**
+>
+> **3.1 Why it matters**
+>
+> Trees are some of the cheapest and most lasting public health tools a city has. A street tree cools the area around it in two ways: its canopy shades pavement, walls and people, and it releases water vapor through its leaves (evapotranspiration), which cools the air. A study of summer air temperatures across a mid-sized U.S. city found that canopy cover can more than offset the warming caused by pavement, and that the cooling effect was strongest at the scale of a single city block (Ziter et al., 2019). Trees also remove some air pollution. Nationally, the health benefits of that removal are concentrated in cities (Nowak et al., 2014). A review of 68 rigorous studies linked urban green space to lower mortality, better mood and attention, and more physical activity (Kondo et al., 2018). These benefits are local. A tree mostly helps the block it stands on, not the city as a whole, so *where* trees are planted matters as much as *how many*.
+>
+> That question is becoming more urgent in Los Angeles. Climate projections for the region show a sharp rise in extreme heat days by mid-century, with the largest increases inland in the San Fernando Valley (Sun et al., 2015). Heat is already the leading weather-related cause of death in the United States (National Weather Service, n.d.). Its effects fall hardest on children, outdoor workers, people with chronic conditions such as asthma, and households that cannot afford air conditioning.
+>
+> Shade in Los Angeles is not shared evenly. Across seven U.S. cities, Los Angeles among them, tree canopy rises with household income in every city studied, a pattern often called the "luxury effect" (Schwarz et al., 2015). The pattern also follows history. In the 1930s the federal Home Owners' Loan Corporation (HOLC) graded neighborhoods by lending risk, often based on the race of their residents, and marked the "hazardous" ones in red (grade D) (Nelson et al., n.d.). Across 37 U.S. metro areas, formerly redlined neighborhoods average about 23% tree canopy today, compared with about 43% in neighborhoods once graded "best" (Locke et al., 2021). They are also hotter in summer (Hoffman et al., 2020). A canopy gap that began with lending decisions nearly a century ago still shapes who stays cool.
+>
+> The gap matters most for people with the fewest ways to escape the heat. A household without a car walks to work, school and the store, and waits for the bus in the sun. In the high-need neighborhoods we identify, about one in five households (20%) has no vehicle, compared with 6% in the lowest-need areas. For these residents, street shade affects how safe it is to get through an ordinary summer day.
+>
+> The City has committed to closing this gap. LA's Green New Deal set a target to increase tree canopy in areas of greatest need by at least 50% by 2028 (City of Los Angeles, 2019). Meeting a target like this requires a clear, defensible answer to one question: which neighborhoods are the areas of greatest need? This paper is written for the StreetsLA Urban Forestry Division, which manages the City's street trees, and City Plants, the City's public-private tree planting partnership funded by the Los Angeles Department of Water and Power (City of Los Angeles, n.d.-b).
+>
+> **3.2 Related work**
+>
+> Several tools already rank neighborhoods for tree planting or environmental justice. American Forests' *Tree Equity Score* rates every U.S. urban block group from 0 to 100. It combines the gap between a neighborhood's canopy and a canopy goal with a priority index of equally weighted climate, health and socioeconomic variables, including surface temperature (American Forests, n.d.). We use its canopy, heat and shade data as inputs. California's *CalEnviroScreen 4.0* ranks census tracts by pollution burden and population vulnerability (OEHHA, 2021), but it does not measure tree canopy. In Los Angeles, the City publishes a *Tree Canopy Priority Equity Index* that rates tracts from Low to Very High priority (City of Los Angeles, n.d.-a), and the Los Angeles Urban Forest Equity Collective has proposed a framework for identifying priority areas and sorting planting sites by how much work they need (Los Angeles Urban Forest Equity Collective, 2023). Research on redlining and heat (Hoffman et al., 2020; Locke et al., 2021) and on the luxury effect (Schwarz et al., 2015) explains why these gaps exist.
+>
+> Our analysis builds on this work in four ways. First, it combines measured health outcomes (asthma) and air pollution with canopy, heat and social vulnerability in a single score, where most canopy tools focus on canopy and demographics. Second, it tests whether need is *spatially clustered*, using global and local spatial statistics, instead of only ranking tracts one by one. A cluster of high-need tracts can be served by a coordinated, neighborhood-scale planting program; an isolated high-need tract can easily be missed. Third, it adds a measure of planting opportunity, street trees per kilometer of street, to separate places that need trees *and* have few from places that need trees but already have many. Fourth, it compares the results with the City's own index to show where the two agree and where the City may be underrating need.
+>
+> **3.3 Research questions**
+>
+> 1. Is tree planting need spatially clustered in Los Angeles, or scattered across the city?
+> 2. Where are the statistically significant high-need clusters, and who lives in them?
+> 3. Which tracts should be planted first, given both need and the current number of street trees?
+> 4. Does our ranking agree with the City's Tree Canopy Priority Equity Index, and where does it differ?
+>
+> **3.4 Study area and population**
+>
+> The study area is the City of Los Angeles. We include a 2020 census tract if at least half of its area falls inside the City boundary, which gives 1,110 tracts. We drop 14 tracts with fewer than 200 residents or missing data, mostly parks, the airport and industrial land, leaving 1,096 tracts and 3.86 million residents. The underserved population at the center of this study is residents of low-income and mostly minority neighborhoods, households without a car, children, and residents of formerly redlined areas: the groups that are most exposed to heat and have the fewest resources to cope with it.
+
 ---
 
 ## 4. Data processing
@@ -254,3 +287,20 @@ Format reminders: 10–15 pages, double-spaced, 12 pt, 1" margins. The executive
 - Rey, S. J., & Anselin, L. (2007). PySAL: A Python library of spatial analytical methods
 - City of Los Angeles (2019). *LA's Green New Deal* (canopy goals)
 - Nelson, R. K., et al. *Mapping Inequality: Redlining in New Deal America* (HOLC maps)
+
+### Introduction references (APA 7, checked online 2026-12-10)
+- American Forests. (n.d.). *Tree Equity Score: Methods & data*. https://treeequityscore.org/methodology
+- City of Los Angeles. (2019). *L.A.'s Green New Deal: Sustainable City pLAn 2019*. https://plan.mayor.lacity.gov/las-green-new-deal/targets
+- City of Los Angeles. (n.d.-a). *Tree Canopy Priority Equity Index* [Data set]. Los Angeles GeoHub. ⚠ Couldn't find this name online; copy the exact title/URL from the dataset page you downloaded
+- City of Los Angeles. (n.d.-b). *Get free trees planted at your home or business*. https://lacity.gov/highlights/get-free-trees-planted-your-home-or-business
+- Hoffman, J. S., Shandas, V., & Pendleton, N. (2020). The effects of historical housing policies on resident exposure to intra-urban heat: A study of 108 US urban areas. *Climate, 8*(1), 12. https://doi.org/10.3390/cli8010012
+- Kondo, M. C., Fluehr, J. M., McKeon, T., & Branas, C. C. (2018). Urban green space and its impact on human health. *International Journal of Environmental Research and Public Health, 15*(3), 445. https://doi.org/10.3390/ijerph15030445
+- Locke, D. H., Hall, B., Grove, J. M., Pickett, S. T. A., Ogden, L. A., Aoki, C., Boone, C. G., & O'Neil-Dunne, J. P. M. (2021). Residential housing segregation and urban tree canopy in 37 US cities. *npj Urban Sustainability, 1*, 15. https://doi.org/10.1038/s42949-021-00022-0
+- Los Angeles Urban Forest Equity Collective. (2023). *Los Angeles urban forest equity: Assessment, tools, and recommendations*. UCLA Luskin Center for Innovation. https://innovation.luskin.ucla.edu/wp-content/uploads/2024/04/Los-Angeles-Urban-Forest-Equity-Assessment-Tools-and-Recommendations.pdf
+- National Weather Service. (n.d.). *Heat safety*. https://www.weather.gov/safety/heat
+- Nelson, R. K., Winling, L., et al. (n.d.). *Mapping inequality: Redlining in New Deal America*. American Panorama. https://dsl.richmond.edu/panorama/redlining/
+- Nowak, D. J., Hirabayashi, S., Bodine, A., & Greenfield, E. (2014). Tree and forest effects on air quality and human health in the United States. *Environmental Pollution, 193*, 119–129. https://doi.org/10.1016/j.envpol.2014.05.028
+- Office of Environmental Health Hazard Assessment (OEHHA). (2021). *CalEnviroScreen 4.0*. California Environmental Protection Agency. https://oehha.ca.gov/calenviroscreen/report/calenviroscreen-40
+- Schwarz, K., Fragkias, M., Boone, C. G., Zhou, W., McHale, M., Grove, J. M., O'Neil-Dunne, J., McFadden, J. P., Buckley, G. L., Childers, D., Ogden, L., Pincetl, S., Pataki, D., Whitmer, A., & Cadenasso, M. L. (2015). Trees grow on money: Urban tree canopy cover and environmental justice. *PLOS ONE, 10*(4), e0122051. https://doi.org/10.1371/journal.pone.0122051
+- Sun, F., Walton, D. B., & Hall, A. (2015). A hybrid dynamical–statistical downscaling technique. Part II: End-of-century warming projections predict a new climate state in the Los Angeles region. *Journal of Climate, 28*(12), 4618–4636. https://doi.org/10.1175/JCLI-D-14-00197.1
+- Ziter, C. D., Pedersen, E. J., Kucharik, C. J., & Turner, M. G. (2019). Scale-dependent interactions between tree canopy cover and impervious surfaces reduce daytime urban heat during summer. *Proceedings of the National Academy of Sciences, 116*(15), 7575–7580. https://doi.org/10.1073/pnas.1817561116
