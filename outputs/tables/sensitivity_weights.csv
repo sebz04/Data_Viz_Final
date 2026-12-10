@@ -1,0 +1,5 @@
+scenario,rank correlation with baseline,top-20% tracts shared with baseline
+Equal weights (baseline),1.0,100%
+Canopy counts double,0.985,91%
+Health focus,0.961,86%
+Equity focus,0.978,86%

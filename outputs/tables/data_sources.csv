@@ -1,0 +1,11 @@
+Layer,Description,Source,Rows (raw),Columns (raw),Geometry
+City_Boundary,City of Los Angeles boundary,Instructor (Brightspace),1,3,Polygon
+tl_2024_06_tract,California census tracts (2020 tract definitions),US Census TIGER/Line 2024,9129,14,Polygon
+PLACES_tract_CA_2025,Modeled adult health measures by tract,CDC PLACES 2025 release (data.cdc.gov),9070,88,Table (joins to tracts)
+SVI_2022_US,Social vulnerability measures by tract,CDC/ATSDR SVI 2022,84120,9,Table (joins to tracts)
+ca_tes,"Tree canopy, canopy gap, heat and shade by block group","American Forests Tree Equity Score (California, 2026)",24268,49,Polygon
+CalEnviroScreen 4.0,Pollution burden and health indicators by tract (2010 tracts),CA OEHHA CalEnviroScreen 4.0 (2021),8035,67,Polygon
+la-trees (City of LA),Street tree locations in the public right of way,github.com/stiles/la-trees,540668,2,Point
+tl_2024_06037_roads,LA County roads (arterial and local streets used),US Census TIGER/Line 2024,135226,5,Line
+Tree Canopy Priority Equity Index,City of LA's own canopy priority rating by tract,LA City Planning (GeoHub),1009,2,Table (joins to tracts)
+Neighborhood_Demographics,City of LA neighborhood boundaries (names only),Instructor (Brightspace),138,9,Polygon

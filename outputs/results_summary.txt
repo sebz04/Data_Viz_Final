@@ -1,0 +1,47 @@
+RESULTS SUMMARY
+Analysis tracts: 1,096 (residents: 3,857,827)
+Global Moran's I, priority score: 0.747 (p = 0.001)
+Hot spot tracts (95%+): 279, home to 1,035,281 residents (27% of city residents analyzed)
+Mean canopy: hot spots 8.5% vs. rest of city 15.0%
+Mean adult asthma: hot spots 10.0% vs. rest 9.3%
+Mean poverty (<150%): hot spots 39.8% vs. rest 21.5%
+Communities with the most hot-spot residents: Boyle Heights, West Vernon, Florence-Firestone, Vernon Central, Van Nuys
+
+Sensitivity:
+                scenario  rank correlation with baseline top-20% tracts shared with baseline
+Equal weights (baseline)                           1.000                                100%
+    Canopy counts double                           0.985                                 91%
+            Health focus                           0.961                                 86%
+            Equity focus                           0.978                                 86%
+
+Global Moran:
+   variable  Moran's I     z  p (permutation)
+   priority      0.747 40.58            0.001
+ canopy_pct      0.721 40.35            0.001
+  temp_diff      0.886 49.18            0.001
+asthma_prev      0.686 38.51            0.001
+      PM2_5      0.928 54.20            0.001
+  EP_POV150      0.597 32.45            0.001
+
+Bivariate Moran (canopy vs.):
+ canopy vs.  bivariate I  p (permutation)
+  temp_diff       -0.356            0.001
+asthma_prev       -0.203            0.001
+      PM2_5       -0.209            0.001
+  EP_POV150       -0.430            0.001
+
+Hot spot vs. cold spot means:
+group                Cold spot (95%+)  Hot spot (95%+)       Other
+tracts                         262.00           279.00      555.00
+residents                   879927.00       1035281.00  1942619.00
+canopy_pct                      20.60             8.50       12.41
+temp_diff                       -4.06             4.32        2.46
+tree_shade_3pm                   0.33             0.20        0.25
+asthma_prev                      9.03             9.95        9.39
+asthma_ed_rate                  32.61            74.28       58.18
+PM2_5                           11.57            12.11       11.89
+DieselPM                         0.19             0.49        0.31
+EP_POV150                       13.45            39.75       25.29
+EP_NOVEH                         6.02            20.08       10.61
+EP_MINRTY                       46.13            90.74       71.86
+trees_per_street_km             45.92            19.48       40.70

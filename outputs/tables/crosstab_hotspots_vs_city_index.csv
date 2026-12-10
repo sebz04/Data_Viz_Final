@@ -1,0 +1,9 @@
+gi_class,High,Low,Medium,Very High,All
+Cold spot 90%,14,9,27,3,53
+Cold spot 95%,7,23,40,5,75
+Cold spot 99%,4,82,44,1,131
+Hot spot 90%,7,0,16,15,38
+Hot spot 95%,12,0,32,45,89
+Hot spot 99%,7,0,31,106,144
+Not significant,96,24,145,76,341
+All,147,138,335,251,871

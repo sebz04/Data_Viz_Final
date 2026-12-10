@@ -1,0 +1,4 @@
+.DS_Store
+**/.DS_Store
+# Over GitHub 100 MB limit; keep in shared Google Drive data folder
+data/ca_geojson/ca_tes.geojson

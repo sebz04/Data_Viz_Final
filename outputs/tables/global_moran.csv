@@ -1,0 +1,7 @@
+variable,Moran's I,z,p (permutation)
+priority,0.747,40.58,0.001
+canopy_pct,0.721,40.35,0.001
+temp_diff,0.886,49.18,0.001
+asthma_prev,0.686,38.51,0.001
+PM2_5,0.928,54.2,0.001
+EP_POV150,0.597,32.45,0.001
