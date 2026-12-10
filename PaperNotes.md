@@ -9,6 +9,14 @@ Format reminders: 10–15 pages, double-spaced, 12 pt, 1" margins. The executive
 - Working title: *Where Should Los Angeles Plant Trees First? A Spatial Analysis of Tree Canopy, Heat, Health and Vulnerability*
 - Team member names, course (BSAN 6100), date
 
+### Draft: Title page
+
+> **Where Should Los Angeles Plant Trees First?**
+> **A Spatial Analysis of Tree Canopy, Heat, Health and Vulnerability**
+>
+> [Team member names]
+> BSAN 6100: Data Visualization · [Instructor] · December 2026
+
 ---
 
 ## 2. Executive summary (≤200 words)
@@ -19,6 +27,10 @@ Format reminders: 10–15 pages, double-spaced, 12 pt, 1" margins. The executive
 - **Who:** hot spots average 8.5% canopy vs. 20.6% in cold spots, 40% vs. 13% in poverty, 91% vs. 46% minority, and 44% vs. 15% of residents in formerly redlined areas
 - **Where:** South/Southeast LA, Boyle Heights, Downtown/Westlake/Pico-Union, plus a Van Nuys/Panorama City cluster in the Valley
 - **Interpretation / action in one line:** start with 20 "first-wave" tracts that are hot spots *and* have few street trees
+
+### Draft: Executive summary (≈190 words)
+
+> Tree canopy in Los Angeles is unevenly spread, and the neighborhoods with the least shade are also hotter, more polluted and poorer, with more asthma. This project asks where the StreetsLA Urban Forestry Division and its planting partner, City Plants, should plant trees first. We built a planting priority score for 1,096 City census tracts (3.86 million residents) from five criteria: canopy need, heat, asthma, air pollution and social vulnerability. We then tested whether need clusters (Moran's I) and mapped hot spots (Getis-Ord Gi*) and outliers (LISA). Need is strongly clustered (Moran's I = 0.747, p = 0.001). The 279 hot-spot tracts are home to 1.04 million people, 27% of the city. Compared with cold spots, they have less than half the canopy (8.5% vs. 20.6%), nearly three times the poverty rate (40% vs. 13%), and nearly three times the share of residents in formerly redlined areas (44% vs. 15%). Hot spots cover South and Southeast LA, Boyle Heights, Downtown, Westlake and Pico-Union, plus a Van Nuys–Panorama City cluster in the San Fernando Valley. We recommend starting with 20 "first-wave" tracts that are hot spots and have few street trees, several with almost none.
 
 ---
 
@@ -111,6 +123,34 @@ Format reminders: 10–15 pages, double-spaced, 12 pt, 1" margins. The executive
 - All joined on the 11-digit GEOID → `la_tracts_analysis.gpkg` (1,110 tracts × 33 columns)
 - Cleaning: −999 → missing; tract IDs zero-padded (`zfill(11)`); 3–8 tracts missing per variable
 - **Mention:** this covers the "geoprocessing" requirement (overlay, spatial join, nearest join)
+
+### Draft: Data processing
+
+> **4. Data Processing**
+>
+> **4.1 Data sources**
+>
+> We used ten public data layers (Table 1). Census tracts are the unit of analysis because the health (CDC PLACES) and social vulnerability (CDC/ATSDR SVI) data are only published at that level. The Tree Equity Score provides canopy, heat and shade at the finer block-group level, and CalEnviroScreen 4.0 provides air pollution and asthma emergency visits on older 2010 tract boundaries. A point layer of 540,668 City street trees and the Census road network measure how many street trees each tract already has. The City's Tree Canopy Priority Equity Index is not an input; we use it only to compare our results with the City's own ratings.
+>
+> *Table 1. Data layers used in the analysis.* [Paste from `outputs/tables/data_sources.csv`. The rubric asks for name, description, source location, rows, **columns** and geometry; the CSV has all six, including "Columns (raw)", so keep that column in the final table.]
+>
+> **4.2 Processing steps**
+>
+> Figure 1 shows how each raw source became one analysis-ready layer. All layers were projected to California Albers (EPSG:3310), which uses meters, so that areas and street lengths are accurate (`to_crs`).
+>
+> *Study area.* We intersected the 2020 census tracts with the City boundary (`gpd.overlay`, intersection) and kept tracts with at least 50% of their area inside the City, giving 1,110 tracts.
+>
+> *Tree Equity Score.* The 2,664 block groups in the study area were averaged up to tracts, weighting each block group by its population (`groupby` on the tract ID), so that a populated block group counts more than an empty one.
+>
+> *CalEnviroScreen.* Because CalEnviroScreen uses 2010 tract boundaries, its tract IDs do not match the 2020 tracts. We overlaid the two sets of tracts (`gpd.overlay`) and gave each 2020 tract the area-weighted average of the 2010 tracts it overlaps. This is the main geoprocessing step in the project.
+>
+> *Street trees.* Each tree point was assigned to the tract it falls in (`gpd.sjoin`, within), giving 538,296 trees in the study area. Road lines were cut by tract boundaries (`gpd.overlay`) and their lengths summed to kilometers of street per tract. Dividing the two gives street trees per kilometer of street, a rate that does not depend on tract size.
+>
+> *Neighborhood names.* Each tract was labeled with the nearest City neighborhood using a point inside the tract (`representative_point`, `gpd.sjoin_nearest`).
+>
+> *Joining and cleaning.* All tables were joined on the 11-digit tract ID (GEOID), after padding IDs that had lost a leading zero (`zfill(11)`). Missing-value codes (−999) were set to missing; between 3 and 8 tracts were missing for each variable. The result is one layer of 1,110 tracts and 33 columns (`la_tracts_analysis.gpkg`). For the analysis we dropped 14 tracts with fewer than 200 residents or missing data, leaving 1,096.
+>
+> *Figure 1. Data processing flowchart.* [`outputs/figures/00_processing_flowchart.png`]
 
 ---
 
@@ -214,6 +254,74 @@ Format reminders: 10–15 pages, double-spaced, 12 pt, 1" margins. The executive
 | Equity focus | 0.978 | 86% |
 - The results don't depend on our choice of weights: the same places come out on top
 
+### Draft: Analysis and results
+
+> **5. Analysis and Results**
+>
+> **5.1 Planting priority score**
+>
+> We measured planting need with five criteria: canopy need (low canopy cover), heat (how much hotter the tract is than the urban average), asthma (adult asthma prevalence), air pollution (the average of PM2.5, diesel particulate matter and traffic), and social vulnerability (the average of the share of residents below 150% of the poverty line and the share of households with no vehicle). All inputs are rates or percentages, not counts, so large tracts do not score higher just because more people live there. Each criterion was converted to a percentile rank within the city, so that 0 means the least need and 1 the most, and the five percentiles were averaged with equal weights. The final score runs from 0 to 100; across tracts it ranges from 8 to 92, with a mean of 50.
+>
+> **5.2 What the data show**
+>
+> Figure 2 maps the five criteria. Canopy ranges from 1.5% to 51% across tracts (median 11.8%). The lowest canopy is in South and Southeast LA, Downtown and parts of the San Fernando Valley; the highest is in the Santa Monica Mountains and on the Westside. Heat is worst in the Valley and in South and East LA, while asthma, poverty and car-free households peak in South and Southeast LA and the urban core. The criteria move together: tracts with less canopy tend to have more poverty (Spearman correlation −0.57), more households without a car (−0.50), more asthma emergency visits (−0.41), more diesel pollution (−0.41), more PM2.5 (−0.35) and more heat (−0.34).
+>
+> *Figure 2. The five planting criteria by census tract.* [`01_criteria_maps.png`]
+>
+> **5.3 Is need clustered? (Q1)**
+>
+> To test whether high-need tracts sit next to each other, we used global Moran's I (Moran, 1950). We defined neighbors with Queen contiguity: two tracts are neighbors if they share an edge or a corner. Weights were row-standardized, the few tracts with no neighbor were linked to their nearest tract, and the average tract has 5.9 neighbors. Significance was tested with 999 random permutations, using the PySAL library (Rey & Anselin, 2007). Moran's I runs from about −1 (neighbors are opposites) through 0 (no pattern) to +1 (neighbors are alike).
+>
+> The priority score is strongly clustered (I = 0.747, p = 0.001), and so is every criterion we tested (Table 2). In plain terms, a tract with high planting need is almost always surrounded by other high-need tracts; this pattern would essentially never arise by chance. A bivariate version of the test shows that low-canopy tracts sit next to tracts with high poverty (I = −0.43), heat (−0.36), PM2.5 (−0.21) and asthma (−0.20), all p = 0.001. The answer to Q1 is that need is concentrated in a few parts of the city, which means planting can be targeted at whole neighborhoods rather than scattered tract by tract.
+>
+> *Table 2. Global Moran's I.* [Table from Section 5.3 above]
+>
+> **5.4 Where are the hot spots? (Q2)**
+>
+> Moran's I says that clustering exists but not where. To find the clusters we used the Getis-Ord Gi* statistic (Getis & Ord, 1992; Ord & Getis, 1995), which compares each tract and its neighbors with the city average. A hot spot is a group of high-need tracts that is too large and too consistent to be chance.
+>
+> Figure 3 shows the result. 279 tracts are hot spots at 95% confidence or higher (174 at 99% and 105 at 95%), and another 46 at 90%. Because we tested more than a thousand tracts, a few would pass by luck alone; after a false discovery rate correction (Benjamini & Hochberg, 1995), 203 of the 279 remain significant. The 262 cold spots are on the Westside, in the Santa Monica Mountains and in the north Valley foothills.
+>
+> The hot spots form two regions. The larger one covers South and Southeast LA and the urban core: Boyle Heights, Westlake, Pico-Union, the Wholesale District, West Vernon, Vernon Central, Florence-Firestone, Vermont Vista and Watts. The second is in the San Fernando Valley, around Van Nuys and Panorama City. This second cluster was a surprise. Equity discussions in Los Angeles tend to focus on South LA, but the Valley's heat, combined with low canopy and high poverty, puts Van Nuys among the five communities with the most hot-spot residents (47,000), after Boyle Heights (76,000), West Vernon (54,000), Florence-Firestone (53,000) and Vernon Central (49,000).
+>
+> *Figure 3. Planting priority score (left) and Getis-Ord Gi* hot and cold spots (right).* [`02_priority_and_hotspots.png`]
+>
+> **5.5 Who lives in the hot spots? (Q2)**
+>
+> Table 3 compares the hot spots with the cold spots. The hot spots are home to 1.04 million people, 27% of the city's residents. On every measure of environmental burden they are worse off: they have less than half the canopy (8.5% vs. 20.6%), less afternoon shade (20% vs. 33% of area shaded at 3 p.m.), more than twice the rate of asthma emergency visits (74.3 vs. 32.6), and more than twice the diesel pollution. They are also far poorer: 40% of residents live below 150% of the poverty line, compared with 13% in cold spots, and 20% of households have no car, compared with 6%. Nine in ten residents (91%) belong to a racial or ethnic minority, compared with 46%.
+>
+> History shows up in the data. On average, 44% of a hot-spot tract's residents live in areas the HOLC graded "D" (redlined) in the 1930s, compared with 15% in cold spots, and 42% of hot-spot tracts lie mostly within redlined areas. This matches national findings that formerly redlined neighborhoods have less canopy and more heat today (Hoffman et al., 2020; Locke et al., 2021). Hot spots also have more children (22.6% of residents, about 243,000 children), a group especially sensitive to heat. One measure runs the other way: hot spots have a smaller share of adults 65 and older (10% vs. 18%), although they are still home to about 104,000 older adults.
+>
+> *Table 3. Hot spots compared with cold spots (tract averages).* [Table from Section 5.5 above]
+>
+> **5.6 Clusters and outliers: LISA**
+>
+> As a check, we also ran the local Moran's I, or LISA (Anselin, 1995), which sorts each significant tract into one of four types (Figure 4). The 272 High-High tracts (high need, surrounded by high need) line up closely with the Gi* hot spots, which confirms them. LISA adds something Gi* cannot show: outliers. Six High-Low tracts have high need but sit among better-off neighbors: in Miracle Mile, Granada Hills, Glassell Park, Highland Park, Melrose and Mt. Washington. A program that only follows the cluster map would miss them. The Highland Park tract, for example, has only 4.4 street trees per kilometer of street.
+>
+> *Figure 4. LISA clusters and outliers of planting priority (p < 0.05).* [`03_lisa_clusters.png`]
+>
+> **5.7 Where to plant first (Q3)**
+>
+> Need alone does not tell the City where a new tree will add the most. A tract that already has many street trees has less room, and less to gain, than one with almost none. We therefore defined the "first wave" as hot-spot tracts with fewer street trees per kilometer than the city median (35.2), ranked by priority score. Most hot spots qualify: 224 of the 279 are below the median, and on average hot spots have 19.5 street trees per kilometer, compared with 45.9 in cold spots.
+>
+> Figure 5 maps the top 20 first-wave tracts. They include five tracts in the Wholesale District (canopy 1.5–6%), Watts, University Park, Harvard Park, Boyle Heights, Century Palms/Cove, Vermont Vista, Exposition Park, Florence-Firestone, Vermont Knolls, Westlake and Van Nuys. Several have almost no street trees at all: one tract each in Vermont Knolls, Florence-Firestone and Westlake has none, and tracts in Century Palms/Cove (0.08 per km), Vermont Vista (0.24) and University Park (0.43) are close behind. These are the places where need is highest and the street is still empty, so each new tree should do the most good.
+>
+> *Figure 5. Where to plant first: hot-spot tracts, with the 20 first-wave tracts highlighted.* [`04_main_map_plant_first.png`]
+>
+> **5.8 Comparison with the City's index (Q4)**
+>
+> Table 4 compares our hot and cold spots with the City's Tree Canopy Priority Equity Index. The two largely agree. None of our 279 hot-spot tracts is rated "Low" by the City, and 170 (61%) are rated High or Very High, including 106 of the 174 hot spots at 99% confidence. Most 99% cold spots are rated Low (82 tracts) or Medium (44).
+>
+> They also disagree in useful ways. 109 hot-spot tracts, home to 347,000 people, are not rated High or Very High by the City. Sixty-three are rated only "Medium", including 8 in Westlake, all 12 in Pico-Union, and all 6 hot-spot tracts in Panorama City and in North Hollywood. The other 46 are not rated at all because they fall outside the City index's coverage, mostly in the Wholesale District, West Vernon and Downtown. Five of our top 20 first-wave tracts are among them: three Wholesale District tracts that are not rated, and one tract each in University Park and Westlake rated Medium. Because our score adds asthma and air pollution, it points to dense, low-canopy neighborhoods in the urban core that the City's index may be underrating.
+>
+> *Table 4. Our Gi* classes compared with the City's priority ratings (number of tracts).* [Table from Section 5.8 above, with a "Not rated" column added]
+>
+> **5.9 Sensitivity to weights**
+>
+> Equal weights are a choice, so we recomputed the score under three other weightings: doubling the weight on canopy need, a health focus (more weight on asthma and pollution), and an equity focus (40% on social vulnerability). The rankings barely changed (Table 5). The rank correlation with our baseline score was 0.96 to 0.99, and 86% to 91% of the top 20% of tracts stayed in the top 20%. The places we identify come out on top whichever way the criteria are weighted.
+>
+> *Table 5. Sensitivity of the ranking to criterion weights.* [Table from Section 5.9 above; give the exact weights in a note: canopy double = 1/3 canopy, 1/6 each other; health = 0.20 canopy, 0.10 heat, 0.35 asthma, 0.25 pollution, 0.10 vulnerability; equity = 0.20 canopy, 0.20 heat, 0.10 asthma, 0.10 pollution, 0.40 vulnerability]
+
 ---
 
 ## 6. Call to action (≤200 words; tie each point to a result)
@@ -224,6 +332,17 @@ Format reminders: 10–15 pages, double-spaced, 12 pt, 1" margins. The executive
 - **4. Don't miss the outliers** (Section 5.6): add the 6 High-Low tracts (e.g., Highland Park) to the planting list even though they aren't in a cluster
 - **5. Plan for upkeep, not only planting:** car-free, low-income areas need free watering and maintenance support so young trees survive (links to 20% no-vehicle, 40% poverty)
 - **6. Track progress:** rerun the notebook when new canopy and SVI data are released
+
+### Draft: Call to action (≈190 words)
+
+> We recommend that the StreetsLA Urban Forestry Division and City Plants take six steps.
+>
+> 1. **Plant the 20 first-wave tracts first** (Section 5.7). These include the Wholesale District, University Park, Watts, Vermont Vista and Vermont Knolls, Florence-Firestone and Westlake. They combine the city's highest need with almost no street trees.
+> 2. **Then expand across both hot-spot regions** (Section 5.4): South and Southeast LA and the urban core first, followed by the Van Nuys–Panorama City cluster in the Valley.
+> 3. **Re-rate the gap neighborhoods** (Section 5.8). Ask City Planning to review Westlake, Pico-Union, Panorama City and North Hollywood, rated only "Medium," and to rate the Downtown and Wholesale District tracts its index does not cover.
+> 4. **Add the six outlier tracts** (Section 5.6), such as Highland Park, which a cluster-based program would miss.
+> 5. **Fund upkeep, not only planting.** One in five hot-spot households has no car and 40% live in or near poverty (Section 5.5), so young trees there need free watering and maintenance support to survive.
+> 6. **Track progress** by rerunning this analysis when new canopy and social vulnerability data are released.
 
 ---
 
@@ -241,6 +360,18 @@ Format reminders: 10–15 pages, double-spaced, 12 pt, 1" margins. The executive
 - **Correlation, not causation:** trees are linked to lower heat and asthma, but we can't prove trees cause the difference
 - **Naming:** neighborhood names follow the City's layer. "Florence-Firestone" mostly refers to unincorporated County land; our tracts are the City portion
 
+### Draft: Limitations
+
+> **7. Limitations**
+>
+> Our findings have several limits. First, the data come from different years: CalEnviroScreen 4.0 (2021, on 2010 tracts), the 2022 SVI (based on 2018–2022 survey data), PLACES (2025) and the latest Tree Equity Score. Moving CalEnviroScreen to 2020 tracts by area assumes its values are spread evenly within each old tract, which is not always true.
+>
+> Second, some measures are coarse. PLACES asthma rates are modeled partly from demographics, so part of their link to poverty is built in; the observed asthma emergency visit rate, however, is even more strongly related to low canopy (−0.41 vs. −0.25). PM2.5 is interpolated from a few monitors and shows a smooth regional pattern (Moran's I = 0.93) rather than street-level detail, and traffic is barely related to canopy. The street tree inventory covers only the public right-of-way, may be incomplete, and does not measure how much plantable space a street actually has.
+>
+> Third, the method involves choices. Equal weights are a value judgment, although Section 5.9 shows the results hold under other weights. Hot spots are significant at p < 0.05 without correction; 203 of 279 survive a false discovery rate correction. Results could change with block groups or another rule for including tracts (the modifiable areal unit problem), and tract averages say nothing about individual residents (the ecological fallacy).
+>
+> Finally, our results show association, not cause: low-canopy tracts are hotter and have more asthma, but we cannot prove that trees cause the difference. Neighborhood names follow the City's layer; "Florence-Firestone" is mostly unincorporated County land, and our tracts are the portion inside the City.
+
 ---
 
 ## 8. Further research
@@ -253,6 +384,16 @@ Format reminders: 10–15 pages, double-spaced, 12 pt, 1" margins. The executive
 - **Cost-benefit:** estimate the cooling and health benefit per dollar of planting in hot spots vs. cold spots
 - **Community input:** survey residents in hot spots about planting preferences and concerns (maintenance, sidewalk damage, gentrification)
 - **Extend to LA County:** include unincorporated areas such as Florence-Firestone and nearby cities
+
+### Draft: Further research
+
+> **8. Further Research**
+>
+> Several extensions would make the results more useful for planting crews. The most important is measuring plantable space: adding sidewalk width, parkway and impervious-surface data would show where a tree can physically fit, which is the main practical limit on planting in dense neighborhoods. Repeating the analysis at the block-group level, where the Tree Equity data already exist, would target individual streets instead of whole tracts. Replacing the heat index with satellite land-surface temperature or street-level air temperature sensors would give a more direct measure of heat.
+>
+> Geographically weighted regression (GWR or MGWR) could test whether the link between canopy and heat or asthma differs across the city, for example between the Valley and South LA. Comparing canopy change between the 2016 and 2022 LiDAR surveys with City Plants' planting and survival records would show whether past programs reached high-need areas and how many trees survived. A cost-benefit analysis could estimate the cooling and health return per dollar in hot spots compared with cold spots.
+>
+> Finally, planting should involve the people who live there. Surveys in hot-spot neighborhoods could capture concerns about maintenance, sidewalk damage and rising rents, since new green space can contribute to displacement ("green gentrification") (Wolch et al., 2014). Extending the analysis to all of Los Angeles County would also cover unincorporated areas such as Florence-Firestone.
 
 ---
 
@@ -304,3 +445,13 @@ Format reminders: 10–15 pages, double-spaced, 12 pt, 1" margins. The executive
 - Schwarz, K., Fragkias, M., Boone, C. G., Zhou, W., McHale, M., Grove, J. M., O'Neil-Dunne, J., McFadden, J. P., Buckley, G. L., Childers, D., Ogden, L., Pincetl, S., Pataki, D., Whitmer, A., & Cadenasso, M. L. (2015). Trees grow on money: Urban tree canopy cover and environmental justice. *PLOS ONE, 10*(4), e0122051. https://doi.org/10.1371/journal.pone.0122051
 - Sun, F., Walton, D. B., & Hall, A. (2015). A hybrid dynamical–statistical downscaling technique. Part II: End-of-century warming projections predict a new climate state in the Los Angeles region. *Journal of Climate, 28*(12), 4618–4636. https://doi.org/10.1175/JCLI-D-14-00197.1
 - Ziter, C. D., Pedersen, E. J., Kucharik, C. J., & Turner, M. G. (2019). Scale-dependent interactions between tree canopy cover and impervious surfaces reduce daytime urban heat during summer. *Proceedings of the National Academy of Sciences, 116*(15), 7575–7580. https://doi.org/10.1073/pnas.1817561116
+
+### Additional references for Sections 4–8 (APA 7)
+- Anselin, L. (1995). Local indicators of spatial association—LISA. *Geographical Analysis, 27*(2), 93–115. https://doi.org/10.1111/j.1538-4632.1995.tb00338.x
+- Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. *Journal of the Royal Statistical Society: Series B (Methodological), 57*(1), 289–300. https://doi.org/10.1111/j.2517-6161.1995.tb02031.x
+- Getis, A., & Ord, J. K. (1992). The analysis of spatial association by use of distance statistics. *Geographical Analysis, 24*(3), 189–206. https://doi.org/10.1111/j.1538-4632.1992.tb00261.x
+- Moran, P. A. P. (1950). Notes on continuous stochastic phenomena. *Biometrika, 37*(1/2), 17–23. https://doi.org/10.2307/2332142
+- Ord, J. K., & Getis, A. (1995). Local spatial autocorrelation statistics: Distributional issues and an application. *Geographical Analysis, 27*(4), 286–306. https://doi.org/10.1111/j.1538-4632.1995.tb00912.x
+- Rey, S. J., & Anselin, L. (2007). PySAL: A Python library of spatial analytical methods. *The Review of Regional Studies, 37*(1), 5–27.
+- Wolch, J. R., Byrne, J., & Newell, J. P. (2014). Urban green space, public health, and environmental justice: The challenge of making cities 'just green enough.' *Landscape and Urban Planning, 125*, 234–244. https://doi.org/10.1016/j.landurbplan.2014.01.017
+- Data sources (cite in Table 1 and the reference list): CDC (2025) PLACES; CDC/ATSDR (2022) SVI; U.S. Census Bureau (2024) TIGER/Line tracts and roads; City of Los Angeles GeoHub (City Boundary, Neighborhoods, Tree Canopy Priority Equity Index); Stiles, M. *la-trees* (GitHub). Use the URLs in `outputs/tables/data_sources.csv`.
